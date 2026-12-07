@@ -1,12 +1,21 @@
 import type { StaticImageData } from "next/image";
-import pic1 from "@/assets/image.png";
+import pic1 from "@/assets/portfolio_site_pic.png";
 import pic2 from "@/assets/sleep_app_pic.png";
 import pic3 from "@/assets/el_parque_pic.png";
 import pic4 from "@/assets/bwh_pic.jpg";
 import pic5 from "@/assets/sous_pic.png";
 import pic6 from "@/assets/cnc_router_pic.png";
-import pic7 from "@/assets/teetimebot_pic.png";
+import pic7 from "@/assets/teetimebot_screen.png";
 import pic8 from "@/assets/cnc_storefront_pic.png";
+import pic9 from "@/assets/pulse_screen.png";
+import pic10 from "@/assets/early_bird_screen.png";
+
+export type ProjectStatus = "in-progress" | "pilot";
+
+export const projectStatusLabel: Record<ProjectStatus, string> = {
+  "in-progress": "In development",
+  pilot: "In trial",
+};
 
 export interface ProjectData {
   slug: string;
@@ -14,10 +23,12 @@ export interface ProjectData {
   role: string;
   image: StaticImageData;
   imageAlt: string;
+  /** "phone" means `image` is a portrait app screen, cropped to the screen with no surrounding canvas. */
+  device?: "phone";
   overview: string;
   contributions: string[];
   technologies: string[];
-  status?: "in-progress";
+  status?: ProjectStatus;
   link?: { label: string; href: string };
 }
 
@@ -95,23 +106,83 @@ export const projects: ProjectData[] = [
     },
   },
   {
-    slug: "tee-time-bot",
-    title: "TeeTimeBot — Automated Tee-Time Booking Assistant",
+    slug: "pulse-notifications",
+    title: "Pulse Notifications",
     role: "Sole Developer",
-    status: "in-progress",
-    image: pic7,
+    image: pic9,
+    device: "phone",
     imageAlt:
-      "TeeTimeBot mobile app settings screen showing a booking bot toggle, preferred tee-time window, course selection, and player count",
+      "Pulse Channels screen with a demo topic and an Announcements channel",
     overview:
-      "A scheduled booking assistant that reserves a private golf club member's tee times on his behalf, built around a fixed release deadline and an irreversible action — once a reservation goes through, it is a real booking. A TypeScript service handles authentication, timing, and safety-checked checkout, while a companion Next.js PWA lets the client set his preferences and toggle the bot on and off from his iPhone. It runs on the client's own account and credentials with his consent, reserving only what he is already entitled to book as a member, and reports the outcome of every scheduled run by push notification.",
+      "A push notification app for iPhone, live on the App Store. One HTTP request publishes a message to a topic. The phone turns that topic into a channel, keeps the messages in a feed, and delivers them as a notification, so a backup, a deploy, or a small script does not need someone watching a dashboard. The same app can use the hosted service or a server you run yourself.",
     contributions: [
-      "Built an offline integration test harness — a mocked reservation API plus a scenario runner covering roughly 15 cases, including a real production incident diagnosed from live logs, reproduced, and turned into a permanent regression test — because the live booking flow can only be exercised against real reservations.",
-      "Implemented safety invariants throughout the checkout pipeline: a hard configuration gate that runs the full flow in dry-run mode and logs exactly what it would have sent, a rule that the cart must hold exactly one item immediately before checkout, and mandatory cart re-reads after any operation that could silently alter its state.",
-      "Built a multi-stage HTTP automation service in TypeScript that signs in with the client's own club credentials, bridges an SSO handoff to the club's third-party reservation platform, and completes a full availability search → cart → checkout flow using a custom cookie-jar implementation for session continuity across roughly 10 chained requests.",
-      "Engineered the run around a fixed release deadline, since availability is short-lived once bookings open: connections are kept warm ahead of the window, the service synchronizes to the server's clock by sampling its response timestamps (accurate to tens of milliseconds), and a hedged parallel request keeps a single slow response from costing the run.",
-      "Designed DST-safe scheduling logic that runs on a fixed-UTC cron job but computes the correct Eastern-time wake moment year-round using calendar-date arithmetic rather than host-clock arithmetic.",
-      "Built a mobile-first Next.js 16 (App Router) + React 19 PWA with JWT-based session auth (signed httpOnly cookies), a debounced autosaving settings form for booking preferences, and MongoDB-backed configuration shared directly with the automation service.",
-      "Integrated real-time push notifications (ntfy.sh) so the client gets an outcome summary — booked, no matching availability, or error — after every scheduled run, without needing to open the app.",
+      "Shipped Pulse Notifications to the Apple App Store: subscribe to a topic, read it as a channel, and search or filter the feed by title, body, topic, tags, priority, and unread.",
+      "Built a self-hostable API in Fastify with Prisma and SQLite, so a script can publish with a single request, with Docker for running that API yourself and a hosted service for people who do not want to.",
+      "Shared one Zod contract between the API and the Expo app, so publish payloads, notifications, and errors are validated the same way on both sides.",
+      "Delivered new messages over server-sent events while the app is open, and through Expo push when it is not. Notification permission is requested only after an explicit tap.",
+      "Added accounts with email and password, Sign in with Apple on iPhone, quiet hours stored on the device, and in-app account deletion that removes the account on the server you are signed into.",
+    ],
+    technologies: [
+      "Expo & React Native",
+      "TypeScript",
+      "Fastify",
+      "Prisma & SQLite",
+      "Zod",
+      "Expo Push",
+      "Server-sent events",
+      "Sign in with Apple",
+      "Docker",
+    ],
+    link: {
+      label: "View on the App Store",
+      href: "https://apps.apple.com/us/app/pulse-notifications/id6810440413",
+    },
+  },
+  {
+    slug: "early-bird",
+    title: "Early Bird",
+    role: "Sole Developer",
+    status: "pilot",
+    image: pic10,
+    device: "phone",
+    imageAlt:
+      "Early Bird home screen for a demo member, with a booking reminder and a request waiting on the admin",
+    overview:
+      "An installable web app a golf group is using to run its days. Members see what they need to book, sign up for a day, and check their foursome from the phone. The people who run the group use a separate admin site for the schedule, the roster, and the pairings. It is in a live trial with that group, private to them, with no public link. A later version could serve groups beyond this one.",
+    contributions: [
+      "Built a phone-installable member app: a home screen for booking duties and upcoming rounds, day signups, a waitlist, published foursomes, and a form to report a tee time once it is booked.",
+      "Built an admin site, behind a login separate from member accounts, for creating play days, assigning who books, filling an open spot from the waitlist, and publishing pairings.",
+      "Kept registration closed. The admin creates each member account, and that person sets a password from an emailed link.",
+      "Sent email, and a home-screen alert when the member has allowed it, for booking reminders, waitlist fills, published pairings, and late approvals. An hourly job sends the reminders that are due.",
+    ],
+    technologies: [
+      "Next.js 16 (App Router) & React 19",
+      "TypeScript",
+      "Tailwind CSS 4 & shadcn/ui",
+      "Better Auth",
+      "MongoDB",
+      "TanStack Query",
+      "Zod",
+      "Resend",
+      "Web Push",
+    ],
+  },
+  {
+    slug: "tee-time-bot",
+    title: "TeeTimeBot — Tee-Time Booking Assistant",
+    role: "Sole Developer",
+    image: pic7,
+    device: "phone",
+    imageAlt:
+      "TeeTimeBot mobile settings screen showing a booking toggle, preferred tee-time window, course selection, and player count",
+    overview:
+      "A booking assistant a client uses to reserve his preferred tee times when they open, with a phone app for his settings and a notification after every run. A reservation is real once it is submitted, so each run is checked before it commits. The assistant is finished and in regular use. It is private to that client, and there is no public link.",
+    contributions: [
+      "Built an offline test harness that replays the booking flow across roughly 15 cases, including a production incident diagnosed from logs, reproduced, and kept as a regression test, because a live run creates a real reservation.",
+      "Put safety checks in front of every submission: a dry-run mode that records what would have been sent, a rule that exactly one reservation is ready before it is submitted, and a fresh read of that state after any step that could change it.",
+      "Scheduled each run for the moment bookings open, including daylight-saving correctness so a fixed UTC job still lands on the right Eastern-time morning year-round.",
+      "Built a phone-installable Next.js settings app with session sign-in, a debounced autosaving form for the preferred window, course, and group size, and a shared database the assistant reads.",
+      "Sent a push notification after every run — booked, nothing available, or an error — so the outcome is there without opening the app.",
     ],
     technologies: [
       "TypeScript & Node.js",
@@ -127,14 +198,15 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "portfolio-website",
-    title: "This Portfolio Website",
-    role: "Full-Stack Developer",
+    title: "This Website",
+    role: "Design, technical SEO, and AI",
     image: pic1,
-    imageAlt: "A screenshot of this portfolio website",
+    imageAlt:
+      "This site's homepage, with a project call-to-action, an assistant launcher, and phone screenshots of Pulse Notifications and Early Bird",
     overview:
-      "A personal portfolio website built from scratch to serve as a dynamic, interactive hub for my professional work. The primary goal was to create a modern, performant, and visually unique site that actively demonstrates my skills through an integrated AI chatbot powered by RAG technology.",
+      "The site you're on, built as a working example of my approach: clear pages that explain the offer and invite a conversation, technical SEO so the right people can find it, and an AI assistant that answers only from this site's content and cites its sources.",
     contributions: [
-      "Designed and implemented the entire application using a modern tech stack centered on Next.js and React with TypeScript.",
+      "Designed and built the site to generate leads, with service pages, case studies, and a project inquiry form.",
       "Developed a fully responsive UI with Tailwind CSS, including a custom dark theme.",
       "Engineered and integrated an AI chatbot from the ground up, leveraging the Vercel AI SDK for streaming UI updates.",
       "Built a Retrieval Augmented Generation (RAG) pipeline using an agentic tool-calling pattern via the Vercel AI SDK, enabling the chatbot to answer questions based on website content.",

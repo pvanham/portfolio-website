@@ -6,7 +6,10 @@ export function H2(props: React.HTMLProps<HTMLHeadingElement>) {
   return (
     <h2
       {...props}
-      className={cn("text-2xl font-semibold tracking-tight", props.className)}
+      className={cn(
+        "font-display text-3xl leading-tight font-normal tracking-tight text-balance sm:text-4xl",
+        props.className,
+      )}
     />
   );
 }

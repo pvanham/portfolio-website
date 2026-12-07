@@ -1,5 +1,6 @@
 PARKER VAN HAM
-Portfolio: parkervanham.com | LinkedIn: www.linkedin.com/in/parker-van-ham-8545ab220
+Studio: https://parkervanham.com | LinkedIn: www.linkedin.com/in/parker-van-ham-8545ab220
+This website markets an independent freelance practice. Parker takes client work on websites, SEO, automations, local and cloud AI applications, custom software, and mobile apps. He does not publish pricing. Project inquiries go through the contact form at https://parkervanham.com/contact. Do not describe this site as a job application or say he is seeking full-time employment.
 EDUCATION
 Worcester Polytechnic Institute (WPI) – Worcester, MA
 Bachelor of Science in Computer Science, Graduated August 2026
@@ -24,11 +25,18 @@ June 2026 – July 2026 | cncrouters.industrialcnc.com
 - Built a Next.js 16 e-commerce storefront for a CNC router manufacturer with a dual "Place Order" / "Get a Quote" checkout system powered by Server Actions and Resend email notifications.
 - Implemented JSON-LD Product/Offer and Organization structured data to meet Google Merchant Center's approval requirements.
 - Configured e-commerce security headers and legal pages (privacy, terms, shipping, returns), and implemented Square payment integration.
-TeeTimeBot – Automated Tee-Time Booking Assistant – Sole Developer
-July 2026 – Present (In Development)
-- Building a scheduled booking and notification system that reserves a private golf club member's tee times on his behalf, running on the client's own account and credentials with his consent against a fixed release deadline where every action is irreversible.
-- Engineered an offline integration test harness covering ~15 real-world scenarios, safety-critical booking verification, and sub-second timing optimizations including clock-offset synchronization and hedged requests.
-- Built a mobile-first Next.js PWA with JWT auth and MongoDB-backed settings so the client can control the bot and receive real-time push notifications from his phone.
+Pulse Notifications – Sole Developer
+2026 | App Store: https://apps.apple.com/us/app/pulse-notifications/id6810440413
+- Shipped an iPhone app that turns one HTTP request into a push notification. A topic becomes a channel, and messages stay in a searchable feed.
+- Built a self-hostable Fastify, Prisma, and SQLite API, with Expo push and server-sent events, plus a hosted service at pulsenotifications.app. The app can also point at a server the person runs.
+Early Bird – Golf group scheduling app – Sole Developer
+2026 | Private trial, no public link
+- Built an installable Next.js app a golf group is using in a live trial. Members see their booking duties, sign up for play days, join a waitlist, and check foursomes from the phone. Admins manage the schedule and pairings on a separate site.
+- Accounts are created by the admin. Email and home-screen alerts cover reminders and changes. Do not name the group, course, or any person.
+TeeTimeBot – Tee-Time Booking Assistant – Sole Developer
+July 2026 – Present (Finished, in use, no public link)
+- A booking assistant a client uses to reserve preferred tee times when they open, with a phone settings app and a notification after every run.
+- Safety checks run before a reservation is submitted, and an offline test harness covers the booking flow. Do not describe credentials, a club, or how the assistant connects to a reservation system.
 Industrial CNC Router Promotions – Full-Stack Developer (Sole Developer)
 July 2026 | cncrouterpromotions.industrialcnc.com
 - Built a conversion-focused Next.js 16 marketing landing page for an Industrial CNC promotional ad campaign, funneling visitors into a server-validated lead capture form.

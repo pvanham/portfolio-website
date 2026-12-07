@@ -22,10 +22,11 @@ export interface RetrieveOutput {
 const PROJECT_SOURCE_PREFIX = "project-";
 
 const STATIC_SOURCES: Record<string, { label: string; href?: string }> = {
-  about_parker: { label: "About Parker", href: "/" },
-  Resume: { label: "Résumé" },
+  about_parker: { label: "About", href: "/about" },
+  Resume: { label: "Background" },
   home: { label: "Home", href: "/" },
-  skills: { label: "Skills", href: "/#skills" },
+  skills: { label: "Services", href: "/services" },
+  services: { label: "Services", href: "/services" },
   contact: { label: "Contact", href: "/contact" },
 };
 
@@ -42,7 +43,7 @@ export function resolveSource(stem: string): ChatSource {
       return {
         id: stem,
         label: shortTitle(project.title),
-        href: `/projects/${slug}`,
+        href: `/work/${slug}`,
       };
     }
   }

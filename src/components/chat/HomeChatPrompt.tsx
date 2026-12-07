@@ -27,7 +27,7 @@ export function HomeChatPrompt() {
       <form onSubmit={handleSubmit}>
         <div className="border-input bg-background/60 focus-within:border-primary flex items-center gap-2 rounded-full border px-2 py-1.5 transition-colors">
           <label htmlFor="home-chat-input" className="sr-only">
-            Ask a question about Parker
+            Ask about a project
           </label>
           <input
             id="home-chat-input"
@@ -38,8 +38,9 @@ export function HomeChatPrompt() {
             maxLength={2000}
             autoComplete="off"
             enterKeyHint="send"
-            placeholder="Ask about Parker..."
-            className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent px-3 py-2 text-base focus:outline-none"
+            inputMode="text"
+            placeholder="What do you need built?"
+            className="text-foreground placeholder:text-muted-foreground relative z-10 min-w-0 flex-1 cursor-text touch-manipulation bg-transparent px-3 py-2 text-base focus:outline-none"
           />
           <button
             type="submit"

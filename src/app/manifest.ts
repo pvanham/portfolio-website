@@ -1,17 +1,17 @@
-/** Web app manifest for installability and Lighthouse PWA/SEO signals. */
+/** Web app manifest. */
 
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Parker Van Ham — Portfolio",
+    name: "Parker Van Ham — Websites, Software, and AI",
     short_name: "Parker Van Ham",
     description:
-      "The professional portfolio of Parker Van Ham, a Computer Science graduate of WPI specializing in full-stack development and AI.",
+      "Websites, SEO, automations, local and cloud AI, custom software, and mobile apps for businesses.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0c1417",
-    theme_color: "#19d4e6",
+    background_color: "#100e0c",
+    theme_color: "#e0a15c",
     icons: [
       {
         src: "/favicon.ico",

@@ -16,6 +16,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The phone loads the dev server by LAN address. Without this, Safari gets
+  // the HTML but the client JavaScript is blocked, so only plain links work.
+  allowedDevOrigins: ["10.0.0.74", "127.0.0.1"],
   experimental: {
     optimizePackageImports: ["lucide-react", "motion"],
   },

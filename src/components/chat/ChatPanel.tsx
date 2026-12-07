@@ -9,7 +9,7 @@
  */
 
 import type { ChatStatus, UIMessage } from "ai";
-import { Bot, Trash2, X } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -17,6 +17,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AssistantMark } from "@/components/AssistantMark";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import { CHAT_PANEL_ID, useChatUI } from "@/components/chat/ChatProvider";
 import { ChatThread } from "@/components/chat/ChatThread";
@@ -197,12 +198,12 @@ function ChatPanelSurface({
 
         <div className="border-border flex items-center justify-between gap-2 border-b px-3 py-2">
           <div className="flex min-w-0 items-center gap-2.5 pl-1">
-            <Bot className="text-primary h-5 w-5 shrink-0" />
+            <AssistantMark className="text-primary h-5 w-5 shrink-0" />
             <h2
               id="chat-panel-title"
               className="text-foreground truncate font-semibold"
             >
-              Portfolio Assistant
+              Studio assistant
             </h2>
           </div>
           <div className="flex items-center">

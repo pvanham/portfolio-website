@@ -1,94 +1,42 @@
-/** /contact — standalone contact page with profile links and the contact form. */
+/** /contact — project inquiry. The service query param preselects the form. */
 
-import { H1 } from "@/components/ui/H1";
-import { H2 } from "@/components/ui/H2";
+import { Container } from "@/components/marketing/Container";
+import { PageIntro } from "@/components/marketing/PageIntro";
+import { PersonBadge } from "@/components/marketing/PersonBadge";
 import ContactForm from "@/components/ContactForm";
-import type { Metadata } from "next";
+import { getServiceBySlug } from "@/data/services";
+import { pageMetadata } from "@/lib/site";
 
-const description =
-  "Get in touch with Parker Van Ham. Discuss opportunities, projects, or ideas.";
+export const metadata = pageMetadata({
+  title: "Start a Project | Parker Van Ham",
+  description:
+    "Tell me about your project. I reply personally with a recommendation and next steps.",
+  path: "/contact",
+});
 
-export const metadata: Metadata = {
-  title: "Contact Parker Van Ham",
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Parker Van Ham",
-    description,
-    url: "/contact",
-  },
-};
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const { service: serviceSlug } = await searchParams;
+  const service = serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
 
-export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
-      <header className="mb-10 text-center md:mb-12">
-        <H1>Get In Touch</H1>
-        <p className="text-muted-foreground mt-3 text-lg sm:mt-4 sm:text-xl">
-          I&apos;m always open to discussing new opportunities, projects, or
-          ideas. Connect through a profile below or send a message with the
-          contact form.
-        </p>
-      </header>
-
-      <div className="grid gap-8 md:grid-cols-2">
-        <div className="space-y-6">
-          <section className="bg-card border-border rounded-xl border p-6 shadow-sm">
-            <H2>My Profiles</H2>
-            <p className="text-muted-foreground mt-2">
-              Connect with me on various platforms:
-            </p>
-            <ul className="mt-4 list-inside list-disc space-y-2">
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/parker-van-ham-8545ab220"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/pvanham"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wpi.joinhandshake.com/profiles/bd3v4z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  Handshake
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://profile.indeed.com/p/parkerv-kpk1504"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  Indeed
-                </a>
-              </li>
-            </ul>
-          </section>
+    <Container className="py-16 md:py-24">
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div>
+        <PageIntro eyebrow="Contact" title="Let's talk about your project.">
+          {service
+            ? `Your inquiry will be tagged as ${service.name.toLowerCase()}. Share a bit about your business, the outcome you want, and anything already in place.`
+            : "Share what your business does, what you need, and what a successful result looks like. I read every inquiry personally and reply by email."}{" "}
+          Every project is scoped individually, so you don&apos;t need a
+          budget figured out before reaching out.
+        </PageIntro>
+        <PersonBadge className="mt-10" />
         </div>
-        <section className="bg-card border-border rounded-xl border p-6 shadow-sm">
-          <H2 className="text-center">Send Me a Message</H2>
-          <div className="mt-6">
-            <ContactForm />
-          </div>
-        </section>
+        <ContactForm defaultPurpose={service?.inquiry} />
       </div>
-    </div>
+    </Container>
   );
 }

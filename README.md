@@ -154,6 +154,8 @@ Edit or add `.txt` files in `src/data/content/`. Current sources:
 - `contact.txt`
 - `Resume.txt`
 - `project-buy-a-cnc-router.txt`
+- `project-pulse-notifications.txt`
+- `project-early-bird.txt`
 - `project-tee-time-bot.txt`
 - `project-industrial-cnc-router-leads.txt`
 - `project-sous.txt`

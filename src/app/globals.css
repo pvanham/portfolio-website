@@ -5,25 +5,25 @@
 
 :root {
   color-scheme: dark;
-  --background: hsl(200 25% 6%);
-  --foreground: hsl(185 10% 95%);
-  --card: hsl(200 25% 6%);
-  --card-foreground: hsl(185 10% 95%);
-  --popover: hsl(200 25% 6%);
-  --popover-foreground: hsl(185 10% 95%);
-  --primary: hsl(185 80% 50%);
-  --primary-foreground: hsl(200 40% 6%);
-  --secondary: hsl(200 20% 15%);
-  --secondary-foreground: hsl(185 10% 95%);
-  --muted: hsl(200 20% 15%);
-  --muted-foreground: hsl(185 15% 60%);
-  --accent: hsl(200 20% 15%);
-  --accent-foreground: hsl(185 10% 95%);
+  --background: hsl(30 10% 5%);
+  --foreground: hsl(36 33% 96%);
+  --card: hsl(30 8% 8%);
+  --card-foreground: hsl(36 33% 96%);
+  --popover: hsl(30 8% 8%);
+  --popover-foreground: hsl(36 33% 96%);
+  --primary: hsl(32 72% 62%);
+  --primary-foreground: hsl(30 20% 8%);
+  --secondary: hsl(30 8% 14%);
+  --secondary-foreground: hsl(36 33% 96%);
+  --muted: hsl(30 8% 14%);
+  --muted-foreground: hsl(34 12% 72%);
+  --accent: hsl(30 8% 14%);
+  --accent-foreground: hsl(36 33% 96%);
   --destructive: hsl(0 62.8% 30.6%);
-  --destructive-foreground: hsl(185 10% 95%);
-  --border: hsl(200 18% 22%);
-  --input: hsl(200 20% 15%);
-  --ring: hsl(185 80% 50%);
+  --destructive-foreground: hsl(36 33% 96%);
+  --border: hsl(30 8% 18%);
+  --input: hsl(30 8% 14%);
+  --ring: hsl(32 72% 62%);
   --radius: 0.5rem;
 
   /* Stacking order for overlays. The navbar sits at 50, so the chat launcher
@@ -42,6 +42,7 @@
 }
 
 @theme inline {
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,5 +71,14 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-geist-sans);
+    background-image: radial-gradient(
+      ellipse 90% 45% at 50% -15%,
+      hsl(32 35% 16% / 0.55),
+      transparent
+    );
+  }
+
+  ::selection {
+    background: hsl(32 72% 62% / 0.35);
   }
 }

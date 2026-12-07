@@ -7,7 +7,7 @@ export function H1(props: React.HTMLProps<HTMLHeadingElement>) {
     <h1
       {...props}
       className={cn(
-        "text-3xl font-bold tracking-tight sm:text-4xl",
+        "font-display text-4xl leading-[1.08] font-normal tracking-tight text-balance sm:text-5xl",
         props.className,
       )}
     />

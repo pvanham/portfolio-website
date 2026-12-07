@@ -1,282 +1,248 @@
-/** Homepage — hero section, chatbot preview, project grid, skills overview, and contact form. */
+/** Homepage — offer, proof, services, process, a working assistant, and a project inquiry. */
 
-import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
-import { Bot, ArrowRight, ChevronDown } from "lucide-react";
-import { H1 } from "@/components/ui/H1";
-import { H2 } from "@/components/ui/H2";
-import { H3 } from "@/components/ui/H3";
-import { AnimateIn } from "@/components/ui/AnimateIn";
-import { TypewriterRoles } from "@/components/TypewriterRoles";
+import { ArrowRight } from "lucide-react";
+import { AssistantMark } from "@/components/AssistantMark";
 import { HomeChatPrompt } from "@/components/chat/HomeChatPrompt";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import ContactForm from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
+import { Container } from "@/components/marketing/Container";
+import { FaqList } from "@/components/marketing/FaqList";
+import { HeroShowcase } from "@/components/marketing/HeroShowcase";
+import { PersonBadge } from "@/components/marketing/PersonBadge";
+import { ServiceList } from "@/components/marketing/ServiceList";
+import ContactForm from "@/components/ContactForm";
+import { ProjectCard } from "@/components/ProjectCard";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { H2 } from "@/components/ui/H2";
+import { homeFaqs } from "@/data/faqs";
 import { projects } from "@/data/projects";
-import { skillsData } from "@/data/skills";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
-import me from "@/assets/me.png";
+import { featuredWorkSlugs } from "@/data/work";
+import { faqJsonLd } from "@/lib/structured-data";
+import { pageMetadata, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
-const HeroCanvas = dynamic(() => import("@/components/HeroCanvas"));
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: SITE_TITLE,
-  description:
-    "Welcome to Parker Van Ham's portfolio. Explore projects, skills, and get in touch.",
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
+
+const featured = featuredWorkSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project) => project !== undefined);
+
+const steps = [
+  {
+    title: "Share your goals",
+    body: "Send a short note through the form, or ask the assistant which service fits. Tell me about your business, the outcome you want, and anything already in place, like an existing system, a deadline, or tools you need to keep.",
   },
-};
+  {
+    title: "Get a clear recommendation",
+    body: "I review every inquiry personally and reply with my read on the project, whether I'm the right fit, and a proposed next step. Each project is scoped and quoted individually.",
+  },
+  {
+    title: "I design, build, and launch",
+    body: "You work with one accountable person through design, development, and launch. When it's done, you get a finished product and a clean handoff your team can run with.",
+  },
+];
 
 export default function HomePage() {
   return (
     <>
-      <JsonLd />
-      <section
-        id="home"
-        className="bg-background relative overflow-hidden px-4 sm:px-6 lg:px-8"
-      >
-        <HeroCanvas />
-        <div className="bg-background/45 absolute inset-0" />
-        <div className="relative z-10 flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center text-center">
-          <div className="relative">
-            <Image
-              src={me}
-              alt="A photo of Parker Van Ham"
-              height={160}
-              width={160}
-              className="border-primary/40 mx-auto mb-8 aspect-square rounded-full border-4 object-cover shadow-2xl"
-              placeholder="blur"
-              priority
-            />
-            <div className="bg-primary/15 absolute -right-6 -bottom-2 -z-10 h-28 w-28 rounded-full blur-2xl" />
-            <div className="bg-accent/20 absolute -top-6 -left-6 -z-10 h-24 w-24 rotate-12 rounded-lg blur-xl" />
+      <JsonLd data={faqJsonLd(homeFaqs)} />
+
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,hsl(32_45%_22%/0.35),transparent_52%)]" />
+        <Container className="relative grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-28">
+          <div>
+            <Eyebrow>Independent developer · Accepting new projects</Eyebrow>
+            <h1 className="font-display text-foreground mt-5 text-[2.7rem] leading-[1.02] font-normal tracking-tight text-balance sm:text-6xl lg:text-[4.25rem]">
+              I build software that{" "}
+              <em className="text-primary italic">
+                takes work off your plate.
+              </em>
+            </h1>
+            <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
+              Automations, custom tools, and AI that replace repetitive tasks
+              and the spreadsheets your team has outgrown, plus the websites
+              and search setup that bring new customers in. You work directly
+              with me from the first conversation through launch.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact">
+                Start a project
+                <ArrowRight className="h-4 w-4" />
+              </ButtonLink>
+              <ButtonLink href="/work" variant="secondary">
+                View case studies
+              </ButtonLink>
+            </div>
+            <p className="text-muted-foreground mt-8 text-sm">
+              Based in New Hampshire · Working with clients remotely · Every
+              project scoped to your goals
+            </p>
           </div>
-
-          <H1 className="text-foreground text-3xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-            Hi, I&apos;m Parker
-          </H1>
-
-          <div className="mt-4 h-8">
-            <TypewriterRoles className="text-primary" />
-          </div>
-
-          <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg md:text-xl">
-            I&apos;m a software engineer with a strong foundation in full-stack
-            development and a broad range of programming languages. I&apos;m
-            actively expanding my knowledge in AI and its real-world
-            applications, and I&apos;m eager to apply my skills to impactful
-            projects.
-          </p>
-
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
-            <Link
-              href="#projects"
-              className="focus-visible:ring-ring from-primary hover:from-primary/90 inline-flex items-center justify-center rounded-lg bg-gradient-to-r to-teal-400 px-6 py-3 text-base font-semibold text-white shadow-md transition-all hover:to-teal-500 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-            >
-              View My Projects
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </div>
-
-          <ChevronDown
-            className="text-muted-foreground mt-12 h-6 w-6 animate-bounce"
-            aria-hidden="true"
-          />
-        </div>
+          <HeroShowcase />
+        </Container>
       </section>
 
-      {/* Live AI assistant */}
-      <div className="bg-muted/30 relative z-10 py-20 md:py-28">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <AnimateIn>
-            <section
-              aria-labelledby="assistant-heading"
-              className="bg-card/80 border-border overflow-hidden rounded-xl border shadow-2xl backdrop-blur-sm"
-            >
-              <div className="border-border from-primary/10 to-background flex items-center gap-3 border-b bg-gradient-to-r px-5 py-3">
-                <Bot className="text-primary h-5 w-5" />
-                <span className="text-foreground text-sm font-semibold">
-                  Portfolio Assistant
-                </span>
-              </div>
-
-              <div className="p-5 md:p-8">
-                <H2
-                  id="assistant-heading"
-                  className="text-2xl font-bold tracking-tight sm:text-3xl"
-                >
-                  Ask about my work
-                </H2>
-                <p className="text-muted-foreground mt-3">
-                  This assistant answers from a knowledge base of my projects,
-                  skills, and experience, and cites the pages it pulled from.
-                  Ask it anything.
-                </p>
-                <div className="mt-6">
-                  <HomeChatPrompt />
-                </div>
-              </div>
-            </section>
-          </AnimateIn>
-        </div>
-      </div>
-
-      {/* Projects */}
       <section
-        id="projects"
-        className="border-border relative z-10 border-t py-20 md:py-28"
+        id="work"
+        aria-labelledby="work-heading"
+        className="border-border border-t py-20 md:py-28"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <header className="mb-12 text-center md:mb-16">
-            <H2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              My Projects
-            </H2>
-            <p className="text-muted-foreground mx-auto mt-3 max-w-3xl text-lg sm:mt-4 sm:text-xl">
-              Here are some of the key projects I&apos;ve worked on, showcasing
-              my skills in full-stack development, user research, data analysis,
-              and collaborative problem-solving.
-            </p>
-          </header>
-          <ProjectGrid projects={projects} />
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section
-        id="skills"
-        className="border-border relative z-10 border-t py-20 md:py-28"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <header className="mb-10 text-center md:mb-12">
-            <H2 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
-              Technical Skills
-            </H2>
-            <p className="text-muted-foreground mt-3 text-lg sm:mt-4 sm:text-xl">
-              A summary of my technical proficiencies across various domains.
-            </p>
-          </header>
-          <div className="space-y-6 md:space-y-8">
-            {skillsData.map((category, i) => (
-              <AnimateIn key={category.title} delay={i * 0.1}>
-                <section
-                  aria-labelledby={category.title
-                    .replace(/\s+/g, "-")
-                    .toLowerCase()}
-                  className="bg-card border-border rounded-xl border p-6 shadow-sm"
-                >
-                  <H3
-                    id={category.title.replace(/\s+/g, "-").toLowerCase()}
-                    className="text-primary border-border mb-6 border-b pb-2 text-2xl"
-                  >
-                    {category.title}
-                  </H3>
-                  <ul className="flex flex-wrap gap-3">
-                    {category.skills.map((skill) => (
-                      <li
-                        key={skill.name}
-                        className="bg-secondary/40 border-border text-foreground hover:bg-secondary/70 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors"
-                      >
-                        {skill.icon && (
-                          <Image
-                            src={skill.icon}
-                            alt=""
-                            width={20}
-                            height={20}
-                            className="h-5 w-5"
-                            unoptimized
-                          />
-                        )}
-                        {skill.name}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              </AnimateIn>
+        <Container>
+          <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Work</Eyebrow>
+              <H2 id="work-heading" className="mt-3">
+                Selected work, live and in use.
+              </H2>
+            </div>
+            <ButtonLink href="/work" variant="secondary" className="self-start md:self-auto">
+              View all work
+            </ButtonLink>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {featured.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Contact */}
       <section
-        id="contact"
-        className="border-border relative z-10 border-t py-20 md:py-28"
+        id="services"
+        aria-labelledby="services-heading"
+        className="border-border border-t py-20 md:py-28"
       >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <header className="mb-10 text-center md:mb-12">
-            <H2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Get In Touch
-            </H2>
-            <p className="text-muted-foreground mt-3 text-lg sm:mt-4 sm:text-xl">
-              I&apos;m always open to discussing new opportunities, projects, or
-              ideas. Connect through a profile below or send a message with the
-              contact form.
-            </p>
-          </header>
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="space-y-6">
-              <div className="bg-card border-border rounded-xl border p-6 shadow-sm">
-                <H3 className="text-2xl">My Profiles</H3>
-                <p className="text-muted-foreground mt-2">
-                  Connect with me on various platforms:
-                </p>
-                <ul className="mt-4 list-inside list-disc space-y-2">
-                  <li>
-                    <a
-                      href="https://www.linkedin.com/in/parker-van-ham-8545ab220"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      LinkedIn
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://github.com/pvanham"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      GitHub
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://wpi.joinhandshake.com/profiles/bd3v4z"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      Handshake
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://profile.indeed.com/p/parkerv-kpk1504"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline"
-                    >
-                      Indeed
-                    </a>
-                  </li>
-                </ul>
-              </div>
+        <Container>
+          <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Services</Eyebrow>
+              <H2 id="services-heading" className="mt-3">
+                Services built around your goals.
+              </H2>
             </div>
-            <div className="bg-card border-border rounded-xl border p-6 shadow-sm">
-              <H3 className="text-center text-2xl">Send Me a Message</H3>
-              <div className="mt-6">
-                <ContactForm />
-              </div>
+            <p className="text-muted-foreground max-w-sm text-sm leading-relaxed">
+              Most projects span more than one area. Tell me the outcome you
+              need, and I&apos;ll recommend the right approach.
+            </p>
+          </div>
+          <ServiceList />
+        </Container>
+      </section>
+
+      <section
+        id="process"
+        aria-labelledby="process-heading"
+        className="border-border border-t py-20 md:py-28"
+      >
+        <Container>
+          <Eyebrow>How we work together</Eyebrow>
+          <H2 id="process-heading" className="mt-3 max-w-2xl">
+            A clear process, from first message to launch.
+          </H2>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3">
+            {steps.map((item, index) => (
+              <li key={item.title} className="border-border border-t pt-6">
+                <p className="text-muted-foreground font-mono text-sm">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="font-display mt-3 text-2xl tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section
+        id="sample"
+        aria-labelledby="assistant-heading"
+        className="border-border border-t py-20 md:py-28"
+      >
+        <Container className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <Eyebrow>See it in action</Eyebrow>
+            <H2 id="assistant-heading" className="mt-3">
+              Ask it about a project like yours.
+            </H2>
+            <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
+              This assistant answers using only the services and work described
+              on this site, and cites the page behind each answer. It
+              doesn&apos;t guess or make promises the site doesn&apos;t
+              support, which is exactly how a business AI tool should behave.
+            </p>
+            <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
+              I build the same kind of system for clients: grounded in your own
+              content, with clear limits and citations, running in the cloud or
+              on infrastructure you control.{" "}
+              <Link
+                href="/work/portfolio-website"
+                className="text-primary hover:underline"
+              >
+                How this site was built
+              </Link>
+            </p>
+          </div>
+          <div className="border-border bg-card/80 relative z-10 rounded-2xl border shadow-2xl">
+            <div className="border-border flex items-center gap-2 border-b px-5 py-3">
+              <AssistantMark className="text-primary h-4 w-4" />
+              <span className="text-sm font-medium">Studio assistant</span>
+            </div>
+            <div className="p-5 md:p-6">
+              <HomeChatPrompt />
             </div>
           </div>
-        </div>
+        </Container>
+      </section>
+
+      <section
+        id="questions"
+        aria-labelledby="questions-heading"
+        className="border-border border-t py-20 md:py-28"
+      >
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <Eyebrow>Questions</Eyebrow>
+            <H2 id="questions-heading" className="mt-3">
+              Common questions.
+            </H2>
+          </div>
+          <FaqList faqs={homeFaqs} />
+        </Container>
+      </section>
+
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="border-border border-t py-20 md:py-28"
+      >
+        <Container className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div>
+            <Eyebrow>Start a project</Eyebrow>
+            <H2 id="contact-heading" className="mt-3">
+              Let&apos;s talk about your project.
+            </H2>
+            <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
+              I read every inquiry personally and reply by email. A few details
+              up front help me give you a useful response:
+            </p>
+            <ul className="text-muted-foreground mt-6 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              <li>What your business does</li>
+              <li>The task, workflow, or problem you want solved</li>
+              <li>The tools or systems you already use, if any</li>
+              <li>Any important deadlines</li>
+            </ul>
+            <PersonBadge className="mt-10" />
+          </div>
+          <ContactForm />
+        </Container>
       </section>
     </>
   );

@@ -1,8 +1,8 @@
 /** Starter questions shown in the chat empty state and the homepage prompt. */
 
 export const chatPrompts = [
-  "What has Parker built with AI?",
-  "Tell me about his freelance client work",
-  "What's his strongest technical experience?",
-  "Is he available for full-time work?",
+  "What could you automate for my business?",
+  "What kinds of projects do you take on?",
+  "Can you build an assistant like this one?",
+  "How do I start a project?",
 ] as const;

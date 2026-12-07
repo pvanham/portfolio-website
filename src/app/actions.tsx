@@ -9,7 +9,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
 import ContactEmail from "@/components/email/ContactEmail";
-import { CONTACT_PURPOSES } from "@/lib/constants";
+import { BUDGET_RANGES, CONTACT_PURPOSES } from "@/lib/constants";
 
 let _resend: Resend | null = null;
 
@@ -21,30 +21,38 @@ function getResend(): Resend {
 }
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Invalid email address."),
+  name: z.string().min(2, "Please enter your name."),
+  email: z.string().email("Please enter a valid email address."),
+  company: z.string().trim().max(120, "Company name is too long."),
   purpose: z.enum(CONTACT_PURPOSES, {
-    errorMap: () => ({ message: "Please select a purpose for your message." }),
+    errorMap: () => ({ message: "Please choose the closest fit." }),
   }),
-  subject: z.string().min(3, "Subject must be at least 3 characters."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
+  budget: z.enum(BUDGET_RANGES).or(z.literal("")).optional(),
+  message: z.string().min(10, "Please add a few more details about your project."),
 });
 
 export type FormState = {
+  status?: "success";
   message: string;
   fields?: Record<string, string>;
   issues?: string[];
   fieldErrors?: Partial<
-    Record<"name" | "email" | "purpose" | "subject" | "message", string>
+    Record<
+      "name" | "email" | "company" | "purpose" | "budget" | "message",
+      string
+    >
   >;
+};
+
+// Bot and spam paths return this too, so they get no signal that they were filtered.
+const SUCCESS_STATE: FormState = {
+  status: "success",
+  message: "Thanks — your message was sent. I'll be in touch by email.",
 };
 
 // ── Spam-detection helpers ──────────────────────────────────────────
 
 const SPAM_KEYWORDS = [
-  "seo service",
-  "seo optimization",
-  "search engine optimization",
   "rank your website",
   "rank your site",
   "first page of google",
@@ -57,15 +65,12 @@ const SPAM_KEYWORDS = [
   "web traffic",
   "guaranteed traffic",
   "boost your traffic",
-  "digital marketing service",
   "marketing agency",
   "social media marketing",
   "smm service",
   "email marketing service",
   "email blast",
   "bulk email",
-  "lead generation service",
-  "generate leads",
   "guaranteed leads",
   "crypto invest",
   "bitcoin invest",
@@ -95,8 +100,8 @@ const SPAM_KEYWORDS = [
   "remove from list",
 ];
 
-function isSpamContent(subject: string, message: string): boolean {
-  const combined = `${subject} ${message}`.toLowerCase();
+function isSpamContent(context: string, message: string): boolean {
+  const combined = `${context} ${message}`.toLowerCase();
   return SPAM_KEYWORDS.some((keyword) => combined.includes(keyword));
 }
 
@@ -129,18 +134,18 @@ export async function sendContactEmail(
   // 1. Vercel BotID — invisible challenge; silently succeed so bots get no signal
   const verification = await checkBotId();
   if (verification.isBot) {
-    return { message: "Your message has been sent successfully!" };
+    return SUCCESS_STATE;
   }
 
   // 2. Honeypot — bots fill this hidden field, real users never see it
   if (fields.website) {
-    return { message: "Your message has been sent successfully!" };
+    return SUCCESS_STATE;
   }
 
   // 3. Timing check — real humans take more than 3 seconds to fill a form
   const elapsed = Number(fields._timing ?? 0);
   if (elapsed > 0 && elapsed < MIN_SUBMIT_TIME_MS) {
-    return { message: "Your message has been sent successfully!" };
+    return SUCCESS_STATE;
   }
 
   // 4. Upstash sliding-window rate limit (per IP, 3 submissions / 10 min)
@@ -171,8 +176,9 @@ export async function sendContactEmail(
       if (
         (key === "name" ||
           key === "email" ||
+          key === "company" ||
           key === "purpose" ||
-          key === "subject" ||
+          key === "budget" ||
           key === "message") &&
         !fieldErrors[key]
       ) {
@@ -180,32 +186,34 @@ export async function sendContactEmail(
       }
     }
     return {
-      message: "Invalid form data.",
+      message: "Please correct the highlighted fields.",
       issues: result.error.issues.map((issue) => issue.message),
       fieldErrors,
       fields,
     };
   }
 
-  const { name, email, purpose, subject, message } = result.data;
+  const { name, email, company, purpose, budget, message } = result.data;
 
   // 6. Keyword-based spam filter
-  if (isSpamContent(subject, message)) {
-    console.warn(`Spam blocked from ${email}: "${subject}"`);
-    return { message: "Your message has been sent successfully!" };
+  if (isSpamContent(company, message)) {
+    console.warn(`Spam blocked from ${email} (${purpose})`);
+    return SUCCESS_STATE;
   }
 
   try {
     const { error } = await getResend().emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: "Studio Inquiry <onboarding@resend.dev>",
       to: ["parkervanham@gmail.com"],
-      subject: `[${purpose}] ${subject}`,
+      subject: `[${purpose}] ${company || name}`,
       replyTo: email,
       react: (
         <ContactEmail
           name={name}
           email={email}
-          subject={subject}
+          company={company}
+          purpose={purpose}
+          budget={budget ?? ""}
           message={message}
         />
       ),
@@ -213,10 +221,10 @@ export async function sendContactEmail(
 
     if (error) {
       console.error("Resend error:", error);
-      return { message: "Error sending email. Please try again later." };
+      return { message: "Something went wrong sending your message. Please try again in a few minutes." };
     }
 
-    return { message: "Your message has been sent successfully!" };
+    return SUCCESS_STATE;
   } catch (e) {
     console.error("Catch error:", e);
     return { message: "An unexpected error occurred. Please try again." };

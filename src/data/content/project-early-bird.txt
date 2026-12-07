@@ -1,0 +1,29 @@
+Project: Early Bird
+Role: Sole Developer
+Status: In a live trial with the group that uses it. Private to that group. There is no public link.
+Portfolio Page: https://parkervanham.com/work/early-bird
+
+Do not name the group, the course, the club, or any person. Do not invent a public URL. Do not describe a booking vendor or how anyone signs in to a club system. The names on the portfolio screenshot are demo data.
+
+Project Overview:
+Early Bird is an installable web app a golf group is using to run its days. Members use it on the phone. The people who run the group use an admin site. It is in a live trial, and a later, more general version is possible. This version is only for that group.
+
+What members do:
+- See booking duties and upcoming rounds on a home screen.
+- Sign up for a play day, or join a waitlist when the day is full. They sign up for the day, not for one specific tee time.
+- Report a tee time after they have booked it.
+- See foursomes once the admin publishes them.
+
+What the admin does:
+- One shared login, separate from member accounts.
+- Create play days, assign who books, fill an open spot from the waitlist, and publish pairings.
+- Create member accounts. There is no public registration. A new member sets a password from an emailed link.
+
+Notifications:
+Email, and a home-screen alert when the member has allowed it, for booking reminders, waitlist fills, published pairings, and late approvals. An hourly job sends the reminders that are due.
+
+Key technologies:
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Better Auth, MongoDB, TanStack Query, Zod, Resend, and Web Push.
+
+What to leave unsaid:
+Any name, place, roster, course, schedule, login, or address that would identify the group. There is no public URL.

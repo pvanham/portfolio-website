@@ -1,0 +1,23 @@
+Project: Pulse Notifications
+Role: Sole Developer
+Status: Live on the Apple App Store.
+Portfolio Page: https://parkervanham.com/work/pulse-notifications
+App Store: https://apps.apple.com/us/app/pulse-notifications/id6810440413
+Product site: https://pulsenotifications.app
+
+Project Overview:
+Pulse Notifications is an iPhone app that turns one HTTP request into a push notification. A script, backup job, deploy, or other small program publishes a message to a topic. The phone turns that topic into a channel and keeps the messages in a feed, so nobody has to watch a dashboard. The same app can use the hosted Pulse service or a server the person runs.
+
+What it does:
+- Publish with one HTTP request to a topic.
+- Subscribe on iPhone. Each topic is a channel. The feed can be searched and filtered by title, body, topic, tags, priority, and unread.
+- Quiet hours are stored on the device.
+- New messages arrive over a live stream while the app is open, and as a push notification when it is not. Notification permission is requested only after the person taps to enable it.
+- Accounts use email and password. Sign in with Apple is offered on iPhone when the server supports it. Delete Account is in the app and removes the account on the server the person is signed into.
+- A server you run is optional. Settings can point the app at that server, which has its own accounts.
+- Pulse does not include an advertising or analytics SDK.
+
+Key technologies:
+Expo and React Native, TypeScript, Fastify, Prisma and SQLite, Zod as the shared contract between the app and the API, Expo push notifications, server-sent events, Sign in with Apple, and Docker for self-hosting the API.
+
+The assistant may link the App Store page and https://pulsenotifications.app. Docs, privacy, and support are on that site.
