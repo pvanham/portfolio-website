@@ -48,6 +48,7 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
           name: profile?.cardTitle ?? project.title,
           description: profile?.summary ?? project.overview,
           path,
+          sameAs: project.link?.href,
         })}
       />
       <JsonLd

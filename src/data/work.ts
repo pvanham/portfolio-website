@@ -15,10 +15,10 @@ export interface WorkProfile {
 
 /** Homepage grid. Pulse Notifications and Early Bird are left out because the hero already shows them. */
 export const featuredWorkSlugs = [
+  "best-cnc-router",
   "buy-a-cnc-router",
   "tee-time-bot",
   "sous",
-  "industrial-cnc-router-leads",
 ] as const;
 
 export const workOrder = [
@@ -27,6 +27,7 @@ export const workOrder = [
   "buy-a-cnc-router",
   "industrial-cnc-router-leads",
   "pulse-notifications",
+  "best-cnc-router",
   "sous",
   "portfolio-website",
   "z3-wellness",
@@ -47,7 +48,7 @@ export const workGroups: {
   {
     kind: "product",
     title: "Products",
-    lede: "Pulse Notifications, live on the App Store, and larger software still in development.",
+    lede: "Pulse Notifications on the App Store, the Best CNC Router buyer's guide, and larger software still in development.",
   },
   {
     kind: "studio",
@@ -99,6 +100,25 @@ export const workProfiles: Record<string, WorkProfile> = {
     ],
     result:
       "The group is using Early Bird in a live trial. It stays private to them, with updates to follow from that use, and a more general version possible after.",
+  },
+  "best-cnc-router": {
+    kind: "product",
+    cardTitle: "Best CNC Router",
+    summary:
+      "A buyer's guide built to rank for people shopping for a professional CNC router. They start from the job, the material, or the budget, then read a guide, compare machine classes, or estimate payback.",
+    outcome: "Search visibility for CNC router buyers",
+    services: ["websites", "seo"],
+    challenge:
+      "People buying a professional CNC router search by the work they do, the material they cut, and what a machine costs. Winning those searches takes a complete answer, structured so a search engine or answer engine can cite it.",
+    approach: [
+      "Guides for cabinet making, sign making, furniture, guitar building, woodworking, and exhibits, plus material guides for wood, plastics, and aluminum",
+      "Size, drive, and spindle comparisons that score machine classes on published criteria",
+      "An ROI calculator that estimates how long a machine takes to pay for itself from a shop's hours, labor, and price",
+      "A searchable FAQ library, with questions that restate a guide pointing at that guide",
+      "Structured data, a sitemap of the finished guides, and indexing that stays on in production and off on previews",
+    ],
+    result:
+      "Best CNC Router is live at bestcncrouter.com. It is written for people shopping for a professional machine, and each guide is built to be crawled and cited.",
   },
   "buy-a-cnc-router": {
     kind: "client",

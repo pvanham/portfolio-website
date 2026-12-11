@@ -153,6 +153,7 @@ Edit or add `.txt` files in `src/data/content/`. Current sources:
 - `home.txt`
 - `contact.txt`
 - `Resume.txt`
+- `project-best-cnc-router.txt`
 - `project-buy-a-cnc-router.txt`
 - `project-pulse-notifications.txt`
 - `project-early-bird.txt`

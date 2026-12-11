@@ -12,6 +12,24 @@ import { projectStatusLabel, type ProjectData } from "@/data/projects";
 import { services } from "@/data/services";
 import { getWorkProfile } from "@/data/work";
 
+function ExternalProjectLink({
+  link,
+}: {
+  link: NonNullable<ProjectData["link"]>;
+}) {
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary focus-visible:ring-ring inline-flex items-center gap-2 text-sm font-semibold hover:underline focus-visible:ring-2 focus-visible:outline-none"
+    >
+      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+      {link.label}
+    </a>
+  );
+}
+
 export function ProjectDetail({ project }: { project: ProjectData }) {
   const profile = getWorkProfile(project.slug);
   const relatedServices = services.filter((service) =>
@@ -51,6 +69,7 @@ export function ProjectDetail({ project }: { project: ProjectData }) {
         <p className="text-muted-foreground text-lg leading-relaxed">
           {profile?.summary ?? project.overview}
         </p>
+        {project.link && <ExternalProjectLink link={project.link} />}
       </header>
 
       <div className="border-border bg-muted relative mb-12 aspect-video overflow-hidden rounded-2xl border">
@@ -91,15 +110,9 @@ export function ProjectDetail({ project }: { project: ProjectData }) {
               {profile.result}
             </p>
             {project.link && (
-              <a
-                href={project.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary focus-visible:ring-ring mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline focus-visible:ring-2 focus-visible:outline-none"
-              >
-                <ExternalLink className="h-4 w-4" />
-                {project.link.label}
-              </a>
+              <div className="mt-4">
+                <ExternalProjectLink link={project.link} />
+              </div>
             )}
           </section>
         </div>

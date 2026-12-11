@@ -245,6 +245,7 @@ export const services: Service[] = [
       },
     ],
     relatedWork: [
+      "best-cnc-router",
       "buy-a-cnc-router",
       "industrial-cnc-router-leads",
       "portfolio-website",
@@ -292,6 +293,7 @@ export const services: Service[] = [
       },
     ],
     relatedWork: [
+      "best-cnc-router",
       "buy-a-cnc-router",
       "industrial-cnc-router-leads",
       "portfolio-website",

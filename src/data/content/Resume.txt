@@ -15,11 +15,15 @@ June 2026 – Present
 - Engineered and deployed an online storefront (cncrouters.industrialcnc.com) with the goal to get the client's products on Google Merchant Center.
 - Configured a custom checkout session to automate payments for the client's industrial products and services using Square.
 - Provided advice and insight into current SEO best practices for both online search results and answer engine optimization.
-- Currently developing a CNC router Wikipedia-style directory with informational pages to inform clients and boost SEO.
 Common Man Roadside – Cook (Full-Time), Hooksett, NH
 May 2023 – Present
 - Prepared and managed a variety of dishes in a fast-paced, high-pressure kitchen environment. This is a current full-time role held alongside freelance software development.
 PROJECTS
+Best CNC Router – Search site for professional CNC router buyers – Sole Developer
+2026 | https://bestcncrouter.com
+- Built a Next.js 16 buyer's guide to earn search visibility for people shopping for a professional CNC router. It covers applications, materials, size and spindle comparisons, cost, and a live ROI calculator. It is not an Industrial CNC site and does not take orders.
+- Scored machine classes on twelve published criteria. Published picks are size classes. Do not name a brand or model as a recommendation.
+- Added a searchable library of 260 FAQs, Article and FAQPage structured data, and indexing that is on in production and off on preview builds.
 Buy a CNC Router – Industrial CNC Storefront – Sole Developer
 June 2026 – July 2026 | cncrouters.industrialcnc.com
 - Built a Next.js 16 e-commerce storefront for a CNC router manufacturer with a dual "Place Order" / "Get a Quote" checkout system powered by Server Actions and Resend email notifications.

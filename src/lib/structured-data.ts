@@ -127,10 +127,12 @@ export function workJsonLd({
   name,
   description,
   path,
+  sameAs,
 }: {
   name: string;
   description: string;
   path: string;
+  sameAs?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -138,6 +140,7 @@ export function workJsonLd({
     name,
     description,
     url: `${SITE_URL}${path}`,
+    ...(sameAs ? { sameAs } : {}),
     author: { "@id": PERSON_ID },
     creator: { "@id": PERSON_ID },
   };

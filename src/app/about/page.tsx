@@ -19,11 +19,11 @@ const points = [
   },
   {
     title: "Proof you can inspect",
-    body: "This site's search setup, performance, and AI assistant are the same work I deliver for clients. You can evaluate it before we ever talk.",
+    body: "This site's search setup, performance, and AI assistant reflect the work I deliver for clients, so you can evaluate it before we ever talk.",
   },
   {
     title: "Recommendations, not packages",
-    body: "Every business has different goals, so I don't sell one-size-fits-all packages. Tell me what you need, and I'll give you an honest recommendation, even if that means pointing you elsewhere.",
+    body: "Every business has different goals, so I don't sell one-size-fits-all packages. Tell me what you need, and I'll give you an honest recommendation, even if that means referring you elsewhere.",
   },
 ];
 
@@ -39,21 +39,36 @@ export default function AboutPage() {
 
       <div className="text-muted-foreground mt-14 max-w-2xl space-y-5 text-base leading-relaxed">
         <p>
-          I studied computer science at Worcester Polytechnic Institute. What
-          I bring from that to every client engagement is a habit of taking a
-          messy system — a website, a workflow, an inherited codebase — and
-          turning it into something people can rely on.
+          I studied computer science at Worcester Polytechnic Institute, and I
+          bring the same discipline to client work: taking a messy system — a
+          website, a workflow, an inherited codebase — and turning it into
+          something people can rely on.
         </p>
         <p>
           For Industrial CNC, a CNC router manufacturer, I&apos;ve built a
-          lead-generation landing page, an online storefront with order and
-          quote flows, structured data for Google Merchant Center, payment
-          integration, and search guidance. That project reflects how I work:
-          a business has something to sell, and I build the site, the path to
-          a conversation or a sale, and the systems behind it.
+          lead-generation landing page and an online storefront with order and
+          quote flows, payment integration, and structured data for Google
+          Merchant Center. It&apos;s a good example of how I approach a
+          project: the business has something to sell, and I build the site,
+          the path to an inquiry or a sale, and the systems behind it. Other
+          client tools stay private, including a tee-time booking assistant
+          that is finished and in regular use, and Early Bird, an installable
+          web app for signups, pairings, and tee times that a golf group is
+          using in a live trial.
         </p>
         <p>
-          Alongside client work, I build products of my own.{" "}
+          I also build and run products of my own.{" "}
+          <a
+            href="https://www.bestcncrouter.com"
+            className="text-primary hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Best CNC Router
+          </a>{" "}
+          is a buyer&apos;s guide for shops choosing a professional CNC router,
+          with guides, comparisons, and an ROI calculator built to earn search
+          visibility.{" "}
           <a
             href="https://apps.apple.com/us/app/pulse-notifications/id6810440413"
             className="text-primary hover:underline"
@@ -61,19 +76,15 @@ export default function AboutPage() {
             rel="noopener noreferrer"
           >
             Pulse Notifications
-          </a>{" "}
-          is on the App Store: one HTTP request sends a notification to an
-          iPhone, and the same app can point at a server you run. Some client
-          tools stay private. A tee-time assistant is finished and in regular
-          use, and a golf group is trying Early Bird, an installable web app
-          for signups, pairings, and tee times, during a live trial.
+          </a>
+          , available on the App Store, sends a notification to your iPhone
+          with a single HTTP request and can connect to a server you host.
         </p>
         <p>
-          I also build larger products still in development, including a
-          kitchen scheduling platform with an AI assistant. These projects
-          sharpen the same skills clients rely on: working within hard
-          constraints, building AI that stays accurate, and designing
-          interfaces people can use under pressure.
+          Larger products are in development, including a kitchen scheduling
+          platform with an AI assistant. This work sharpens the skills clients
+          rely on: working within hard constraints, building AI that stays
+          accurate, and designing interfaces people can use under pressure.
         </p>
       </div>
 

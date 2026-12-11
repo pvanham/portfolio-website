@@ -9,6 +9,7 @@ import pic7 from "@/assets/teetimebot_screen.png";
 import pic8 from "@/assets/cnc_storefront_pic.png";
 import pic9 from "@/assets/pulse_screen.png";
 import pic10 from "@/assets/early_bird_screen.png";
+import pic11 from "@/assets/best_cnc_router_pic.png";
 
 export type ProjectStatus = "in-progress" | "pilot";
 
@@ -38,6 +39,35 @@ export interface ProjectData {
  * projects, then academic and non-engineering work.
  */
 export const projects: ProjectData[] = [
+  {
+    slug: "best-cnc-router",
+    title: "Best CNC Router",
+    role: "Sole Developer",
+    image: pic11,
+    imageAlt:
+      "Best CNC Router homepage with the headline 'Find the best CNC router for your application' and starting paths for application, material, and budget",
+    overview:
+      "A search site for people buying a professional CNC router. Visitors start from the work they do, the material they cut, or the table size they can justify, then read a guide, compare machine classes, or estimate payback. The guides, comparisons, and 260-entry FAQ library share one information architecture, with structured data and a sitemap built to earn visibility in search and answer engines.",
+    contributions: [
+      "Built a Next.js 16 (App Router) site in TypeScript and Tailwind CSS 4, with routes, navigation, footer links, and the sitemap driven from one path map.",
+      "Wrote application, material, and comparison guides on a shared article layout that emits Organization, WebSite, Article, BreadcrumbList, and FAQPage JSON-LD.",
+      "Scored machine classes on twelve published criteria whose weights sum to 1, with per-page weight overrides and no hidden boost.",
+      "Built an ROI calculator that separates cash payback from the hours needed to cover a finance payment, loads shop-type presets, keeps inputs in the URL, and shows no payback when monthly benefit is zero or negative. The page includes SoftwareApplication and HowTo structured data.",
+      "Built a searchable library of 260 FAQs. Application questions that restate a guide canonicalize to that guide. Other FAQ pages stay out of the index.",
+      "Left production indexable and kept preview and local builds noindex unless indexing is explicitly turned on. The canonical host is www.bestcncrouter.com.",
+    ],
+    technologies: [
+      "Next.js 16 (App Router) & React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "JSON-LD / Schema.org",
+      "lucide-react",
+    ],
+    link: {
+      label: "bestcncrouter.com",
+      href: "https://www.bestcncrouter.com",
+    },
+  },
   {
     slug: "buy-a-cnc-router",
     title: "Buy a CNC Router — Industrial CNC Storefront",

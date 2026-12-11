@@ -1,0 +1,31 @@
+Project: Best CNC Router
+Role: Sole Developer
+Timeline: 2026
+Live Site: https://bestcncrouter.com
+Portfolio Page: https://parkervanham.com/work/best-cnc-router
+
+Project Overview:
+Best CNC Router is Parker Van Ham's own product: a search site he built and runs for people shopping for a professional CNC router. It is not client work. The goal is search visibility: guides, comparisons, and tools that answer the queries those buyers make, structured so search engines and answer engines can cite them. Visitors choose a machine by the work they do, the material they cut, the table size they need, and what it costs. It does not take orders or payment. The public address is https://bestcncrouter.com, which redirects to the canonical host https://www.bestcncrouter.com.
+
+Do not describe Best CNC Router as a site built for Industrial CNC, or as that manufacturer's storefront or promotions page. Industrial CNC client work is the storefront at https://cncrouters.industrialcnc.com and the promotions page at https://cncrouterpromotions.industrialcnc.com. Those are separate projects.
+
+What the site includes:
+- Application guides: cabinet making, sign making, furniture making, guitar building, woodworking, and exhibits, displays, and props. The woodworking guide includes an interactive project browser.
+- Material guides: wood, plywood, and MDF; plastics and acrylics; aluminum and other non-ferrous metal.
+- Comparisons: CNC router sizes, stepper vs servo motors, and air-cooled vs water-cooled spindles.
+- A cost and pricing guide, an automatic tool changer guide, and a live ROI calculator.
+- A searchable library of 260 FAQs. The FAQ hub is in the sitemap. FAQ pages that restate an application guide use that guide as their canonical URL. Other FAQ pages stay out of the search index.
+
+Recommendations:
+Published picks are size classes: 2×3, 4×4, 4×8, 5×10, and 6×12. Each class is scored on twelve published criteria whose weights sum to 1. A page can override those weights. There is no hidden score boost. Do not name a CNC brand or model as a Best CNC Router recommendation.
+
+ROI calculator:
+The site includes an ROI calculator. Cash payback in months is landed investment divided by monthly benefit. A second figure is the hours per month needed to cover a finance payment. The loan payment is not subtracted from savings. Shop presets cover cabinet, sign, furniture, guitar, and woodworking shops, and the inputs are kept in the URL. If monthly benefit is zero or negative, the calculator shows no payback. The page includes SoftwareApplication and HowTo structured data. The calculator is at https://bestcncrouter.com/resources/roi-calculator.
+
+Search setup:
+Each guide emits Organization, WebSite, Article, BreadcrumbList, and FAQPage JSON-LD. Routes, navigation, footer links, and the sitemap come from one path map. Production on Vercel is indexable. Preview and local builds stay noindex unless indexing is explicitly turned on. Parker does not guarantee a ranking.
+
+Key technologies:
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, JSON-LD / Schema.org structured data, and lucide-react.
+
+The assistant should link https://bestcncrouter.com and the case study at https://parkervanham.com/work/best-cnc-router.
