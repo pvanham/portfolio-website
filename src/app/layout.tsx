@@ -1,13 +1,16 @@
 /** Root layout — sets fonts, metadata, and global shell (Navbar, chat, Footer). */
 
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
 import ChatLoader from "@/components/chat/ChatLoader";
+import { businessJsonLd } from "@/lib/structured-data";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -18,6 +21,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -66,8 +76,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
       >
+        <JsonLd data={businessJsonLd} />
         <ChatProvider>
           <a
             href="#main-content"
@@ -81,6 +92,7 @@ export default function RootLayout({
           <ChatLauncher />
           <ChatLoader />
         </ChatProvider>
+        <Analytics />
       </body>
     </html>
   );

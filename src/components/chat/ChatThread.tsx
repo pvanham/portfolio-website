@@ -9,8 +9,9 @@
  */
 
 import type { ChatStatus, UIMessage } from "ai";
-import { ArrowDown, Bot } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { AssistantMark } from "@/components/AssistantMark";
 import { ChatError } from "@/components/chat/ChatError";
 import { ChatMessage } from "@/components/chat/ChatMessage";
 import { SuggestedPrompts } from "@/components/chat/SuggestedPrompts";
@@ -56,7 +57,7 @@ export function ChatThread({
 
     if (status === "submitted") {
       wasBusyRef.current = true;
-      announcer.textContent = "Searching Parker's knowledge base";
+      announcer.textContent = "Searching the site";
     } else if (status === "streaming") {
       wasBusyRef.current = true;
       announcer.textContent = "Assistant is responding";
@@ -84,10 +85,11 @@ export function ChatThread({
           {messages.length === 0 ? (
             <div className="space-y-4">
               <div className="flex items-start gap-2.5">
-                <Bot className="text-primary mt-0.5 h-5 w-5 shrink-0" />
+                <AssistantMark className="text-primary mt-0.5 h-5 w-5 shrink-0" />
                 <p className="text-foreground text-sm">
-                  Hi! I&apos;m Parker&apos;s portfolio assistant. Ask me about
-                  his projects, skills, or experience.
+                  Hi! Ask me about Parker&apos;s services and past work —
+                  websites, SEO, automation, AI, software, or mobile apps.
+                  I&apos;ll point you to the right page.
                 </p>
               </div>
               <SuggestedPrompts onSelect={onSuggestion} />

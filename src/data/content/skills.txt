@@ -28,7 +28,7 @@ OR-Tools CP-SAT: Parker engineered a constraint-optimization solver microservice
 Data Analysis: A core skill demonstrated in the El Parque Redevelopment Project, where Parker analyzed survey data to identify community needs and provide data-driven recommendations to stakeholders.
 
 Frameworks, Libraries & Runtimes
-React & Next.js: Parker's primary framework for building modern, performant web applications. He has experience with the Next.js App Router, Server Actions, API Routes, and creating responsive UIs with React components. This entire portfolio is a testament to his Next.js skills.
+React & Next.js: Parker's primary framework for building modern, performant web applications. He has experience with the Next.js App Router, Server Actions, API Routes, and creating responsive UIs with React components. This portfolio is built with Next.js. Best CNC Router (https://bestcncrouter.com) is a Next.js search site for people buying a professional CNC router, with structured data, a weighted comparison model, a searchable FAQ library, and an ROI calculator. It is not an Industrial CNC site.
 
 Node.js & Express: Used for backend development, specifically in creating the original backend architecture for the Z³-Wellness app. This included setting up servers, defining API endpoints, and handling database connections.
 

@@ -1,10 +1,10 @@
-Hi, I'm Parker
-I am a Computer Science graduate of Worcester Polytechnic Institute (WPI), class of August 2026. I am done with school, currently working full-time while also doing freelance software development, and available to start any job now.
-Driven by a passion for developing innovative software solutions, I am a software engineer with a strong foundation in full-stack development and a variety of programming languages. 
-Actively working to learn more about AI, machine learning, and their applications; I am eager to apply my skills to real-world challenges and contribute to impactful projects.
+Parker Van Ham builds websites, SEO, automations, local and cloud AI applications, custom software, and mobile apps for businesses. The site is an independent studio, based in New Hampshire, working with clients remotely. It is meant to start project inquiries. It does not list pricing and it is not a job board.
 
-Ask My AI Chatbot Anything About Me
-Curious about my skills, project details, or experience? Click the little robot icon in the navigation bar to interact with my AI assistant. It can quickly find relevant information from this website and even guide you to the right pages.
+The homepage opens with Pulse Notifications, live on the App Store, and Early Bird, in a live trial with a golf group. It explains the six services, shows more selected work (Best CNC Router at https://bestcncrouter.com, a search site for people buying a professional CNC router; the Industrial CNC storefront; TeeTimeBot; and Sous), describes how an engagement works, and includes a working assistant plus a contact form. The CNC Router Promotions landing page is on the work index, not the homepage grid.
 
-Ready to Connect?
-I'm exited about new opportunities and collaborations. Let's discuss how my skills can contribute to your team or project
+The assistant answers from the site's own knowledge base and cites its sources. It will not invent a price. Visitors with a project should use https://parkervanham.com/contact.
+
+Services: https://parkervanham.com/services
+Work: https://parkervanham.com/work
+About: https://parkervanham.com/about
+Contact: https://parkervanham.com/contact

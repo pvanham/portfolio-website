@@ -18,6 +18,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { track } from "@vercel/analytics";
 
 export const CHAT_PANEL_ID = "chat-panel";
 
@@ -57,6 +58,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const open = useCallback(() => {
     triggerRef.current = document.activeElement as HTMLElement | null;
+    track("chat_opened");
     setHasOpened(true);
     setIsOpen(true);
   }, []);
@@ -75,6 +77,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     (text: string) => {
       const trimmed = text.trim();
       if (!trimmed) return;
+      track("chat_question_asked");
       nextIdRef.current += 1;
       setPendingQuestion({ id: nextIdRef.current, text: trimmed });
       open();

@@ -5,7 +5,7 @@
  * immediate feedback instead of a dead click. Geometry mirrors ChatPanel.
  */
 
-import { Bot } from "lucide-react";
+import { AssistantMark } from "@/components/AssistantMark";
 
 export function ChatPanelSkeleton() {
   return (
@@ -14,9 +14,9 @@ export function ChatPanelSkeleton() {
       aria-hidden="true"
     >
       <div className="border-border flex items-center gap-3 border-b p-4">
-        <Bot className="text-primary h-5 w-5" />
+        <AssistantMark className="text-primary h-5 w-5" />
         <span className="text-foreground font-semibold">
-          Portfolio Assistant
+          Studio assistant
         </span>
       </div>
       <div className="flex-1 space-y-4 p-4">

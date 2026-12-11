@@ -1,28 +1,16 @@
-Project: Personal Portfolio Website (This Website)
-Role: Sole Full-Stack Developer
-Portfolio Page: https://parkervanham.com/projects/portfolio-website
+Project: This Website
+Role: Design, technical SEO, and AI
+Page: https://parkervanham.com/work/portfolio-website
 
 Project Overview:
-This website was built from the ground up to serve as a dynamic, interactive hub for my professional work. The primary goal was to create a modern, performant, and visually unique portfolio that not only lists my skills and projects but actively demonstrates them. The core feature is the integrated AI assistant, designed to provide visitors with an intuitive way to learn about me.
+This is the studio website at https://parkervanham.com. It markets Parker's freelance practice — websites, SEO, automations, local and cloud AI, custom software, and mobile apps — and it is built to generate project inquiries. It does not list pricing. The site is also the sample: the design, the search setup, and the assistant are the same kinds of work offered to clients.
 
-My Contributions & Key Features:
+What it demonstrates:
 
-Full-Stack Development: I designed, developed, and deployed the entire application using a modern tech stack centered on Next.js and the App Router.
+Positioning and conversion: Service pages, case studies, a clear inquiry form, and repeated paths to /contact. The form collects a name, email, optional company, the kind of work, a one-sentence project description, and the details. There is no rate card.
 
-UI/UX Design: I created a custom, fully responsive UI with Tailwind CSS and a unique dark color theme. I iteratively designed key elements like the "emerging portal" effect on the homepage to create a memorable user experience.
+Technical SEO: Unique titles and descriptions, canonical URLs, a sitemap, robots.txt, semantic headings, breadcrumb markup, and Schema.org structured data for the business (ProfessionalService), services, FAQs, and case studies.
 
-AI Chatbot Engineering(How it works): The site's main feature is a custom AI chatbot. I engineered the entire Retrieval Augmented Generation (RAG) pipeline to allow the chatbot to answer questions based on the content of this website. The pipeline uses an agentic tool-based retrieval pattern built on the Vercel AI SDK's streamText function. The LLM decides when and what to retrieve using a defined tool, which queries an Upstash Vector hybrid index that combines dense semantic search (via built-in bge-small-en-v1.5 embeddings) and BM25 keyword search in a single query. Rate limiting via Upstash Redis protects against abuse, and Zod validates all incoming requests.
+AI assistant: A retrieval-augmented assistant answers only from the site's knowledge base. The pipeline uses the Vercel AI SDK's streamText function with tool-based retrieval. The model decides when to retrieve. Retrieval queries an Upstash Vector hybrid index that combines dense semantic search (built-in embeddings) and BM25 keyword search. Rate limiting via Upstash Redis and Zod validation protect the endpoint. Responses stream to the UI. The assistant cites the page it used, refuses off-topic questions, and does not invent prices.
 
-AI & Streaming: Integrated OpenAI's GPT-5.6 Luna for conversational responses via the Vercel AI SDK's @ai-sdk/openai provider, with streamText for real-time streaming and automatic multi-step tool execution.
-
-Vector Database: Set up and populated a hybrid vector index using Upstash Vector with built-in embedding generation, eliminating the need for a separate embedding API.
-
-Streaming UI: Leveraged the Vercel AI SDK's useChat hook and toUIMessageStreamResponse to stream the chatbot's responses, creating a fluid and real-time user experience with markdown rendering.
-
-Problem-Solving: A significant part of this project involved navigating the complexities of a rapidly evolving AI ecosystem. I successfully resolved numerous dependency conflicts, build tool errors, and advanced TypeScript type issues to ensure all services worked together harmoniously.
-
-Key Technologies Applied For This Website:
-Frontend: Next.js, React, TypeScript, Tailwind CSS, Vercel AI SDK (useChat)
-Backend: Next.js API Routes, Vercel AI SDK (streamText, tool calling)
-AI/ML: OpenAI GPT-5.6 Luna (LLM), Upstash Vector (hybrid embeddings + BM25)
-Infrastructure: Upstash Redis (rate limiting), Vercel (deployment)
+Stack: Next.js, React, TypeScript, Tailwind CSS, Vercel AI SDK, Upstash Vector, Upstash Redis, OpenAI GPT-5.6 Luna, Vercel.

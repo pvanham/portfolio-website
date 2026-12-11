@@ -3,14 +3,18 @@
 interface ContactEmailProps {
   name: string;
   email: string;
-  subject: string;
+  company: string;
+  purpose: string;
+  budget: string;
   message: string;
 }
 
 const ContactEmail: React.FC<Readonly<ContactEmailProps>> = ({
   name,
   email,
-  subject,
+  company,
+  purpose,
+  budget,
   message,
 }) => {
   const containerStyle = {
@@ -52,13 +56,16 @@ const ContactEmail: React.FC<Readonly<ContactEmailProps>> = ({
   return (
     <div style={containerStyle}>
       <div style={cardStyle}>
-        <h1 style={headingStyle}>New Message from Portfolio Contact Form</h1>
+        <h1 style={headingStyle}>New project inquiry</h1>
         <p style={paragraphStyle}>
-          You have received a new message from your portfolio website.
+          Someone sent a project through the studio site.
         </p>
 
         <p style={paragraphStyle}>
-          <span style={labelStyle}>Subject:</span> {subject}
+          <span style={labelStyle}>Need:</span> {purpose}
+        </p>
+        <p style={paragraphStyle}>
+          <span style={labelStyle}>Budget:</span> {budget || "Not provided"}
         </p>
         <p style={paragraphStyle}>
           <span style={labelStyle}>From:</span> {name}
@@ -66,6 +73,11 @@ const ContactEmail: React.FC<Readonly<ContactEmailProps>> = ({
         <p style={paragraphStyle}>
           <span style={labelStyle}>Email:</span> {email}
         </p>
+        {company ? (
+          <p style={paragraphStyle}>
+            <span style={labelStyle}>Company:</span> {company}
+          </p>
+        ) : null}
 
         <h2 style={{ ...headingStyle, fontSize: "20px", marginTop: "30px" }}>
           Message:

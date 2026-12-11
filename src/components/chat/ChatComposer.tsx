@@ -91,8 +91,8 @@ export function ChatComposer({
           onKeyDown={handleKeyDown}
           rows={1}
           maxLength={MAX_CHARS}
-          placeholder="Ask about Parker..."
-          aria-label="Ask a question about Parker"
+          placeholder="What do you need built?"
+          aria-label="Ask about a project"
           autoComplete="off"
           enterKeyHint="send"
           // 16px at mobile widths keeps iOS Safari from zooming on focus.

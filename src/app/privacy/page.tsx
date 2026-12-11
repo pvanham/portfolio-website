@@ -1,98 +1,105 @@
-/** /privacy — static privacy policy page. */
+/** /privacy — what the site collects when someone inquires or uses the assistant. */
 
 import Link from "next/link";
+import { Container } from "@/components/marketing/Container";
 import { H1 } from "@/components/ui/H1";
 import { H2 } from "@/components/ui/H2";
-import { H3 } from "@/components/ui/H3";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata = pageMetadata({
+  title: "Privacy Policy | Parker Van Ham",
+  description:
+    "How this site handles contact-form inquiries, assistant messages, and basic server logs.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
+    <Container className="max-w-3xl py-16 md:py-24">
       <div className="space-y-3">
         <H1>Privacy Policy</H1>
-        <p>Last Updated: August 2026</p>
+        <p className="text-muted-foreground">Last updated: December 6, 2026</p>
       </div>
-      <div className="space-y-3">
-        <H2>Introduction</H2>
-        <p>
-          Welcome to my website. This Privacy Policy explains my practices
-          regarding the collection, use, and disclosure of information that I
-          receive through my website. My primary goal is to showcase my work and
-          skills while respecting your privacy.
-        </p>
-        <H2>Information I Collect</H2>
-        <p>
-          As my website is a static portfolio, I do not actively collect
-          personal data from visitors. No account creation is required, and I do
-          not use cookies for tracking or personal data collection.
-        </p>
-        <H3>1. Log Files</H3>
-        <p>
-          Like many other websites, I collect information that your browser
-          sends whenever you visit my site (&quot;Log Data&quot;). This Log Data
-          may include information such as your computer&apos;s Internet Protocol
-          (&quot;IP&quot;) address, browser type, browser version, the pages of
-          my site that you visit, the time and date of your visit, the time
-          spent on those pages, and other statistics.
-        </p>
-        <H3>2. Contact Information</H3>
-        <p>
-          If you take advantage of the option to contact me via the contact
-          form, any information you provide is voluntary and used solely to
-          respond to your inquiries.
-        </p>
-        <H2>Use of Information</H2>
-        <p>The information I collect is used in the following ways:</p>
-        <ul className="list-inside list-disc">
-          <li>To ensure the proper functioning of my website </li>
-          <li>
-            To improve my website based on the information and feedback I
-            receive from you{" "}
-          </li>
-          <li>
-            To respond to your customer service requests and support needs
-          </li>
-        </ul>
-        <H2>Information Sharing and Disclosure</H2>
-        <p>
-          I do not sell, trade, or rent users&apos; personal identification
-          information to others. I may share generic aggregated demographic
-          information not linked to any personal identification information
-          regarding visitors and users with my business partners, trusted
-          affiliates, and advertisers for the purposes outlined above.
-        </p>
-        <H2>Security</H2>
-        <p>
-          The security of your Personal Information is important, but remember
-          that no method of transmission over the Internet, or method of
-          electronic storage, is 100% secure. While I strive to use commercially
-          acceptable means to protect your Personal Information, I cannot
-          guarantee its absolute security.
-        </p>
-        <H2>Changes to This Privacy Policy</H2>
-        <p>
-          This Privacy Policy is effective as of August 2026 and will remain in
-          effect except with respect to any changes in its provisions in the
-          future, which will be in effect immediately after being posted on this
-          page. I reserve the right to update or change our Privacy Policy at
-          any time, and you should check this Privacy Policy periodically.
-        </p>
-        <H2>Contact Us</H2>
-        <p>
-          If you have any questions about this Privacy Policy, please reach out
-          through the{" "}
-          <Link href="/contact" className="text-primary hover:underline">
-            contact form
-          </Link>
-          .
-        </p>
+      <div className="text-muted-foreground mt-10 space-y-8 text-sm leading-relaxed">
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">Introduction</H2>
+          <p>
+            This site markets my freelance practice and collects only what I
+            need to answer a project inquiry or run the assistant. I do not
+            sell personal information.
+          </p>
+        </section>
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">Information I collect</H2>
+          <p>
+            Server logs may include your IP address, browser type, pages
+            visited, and the time of the visit. Hosting providers keep those
+            logs so the site can run and so abuse can be limited.
+          </p>
+          <p>
+            If you use the contact form, I receive the name, email address,
+            company, project type, budget range, and message you submit. That
+            information is used to reply to you. Messages are delivered by
+            email through Resend.
+          </p>
+          <p>
+            The site uses Vercel Web Analytics to count page views and a few
+            anonymous events, such as a form being submitted or the assistant
+            being opened. It does not use cookies and does not identify you
+            personally.
+          </p>
+          <p>
+            If you use the assistant, your question is sent to generate a
+            reply from this site&apos;s knowledge base. The conversation is
+            stored in your browser so it can continue. Rate limiting may store
+            an IP address for a short window. The form and the assistant also
+            use bot checks to drop automated spam.
+          </p>
+        </section>
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">How I use it</H2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>To reply to project inquiries</li>
+            <li>To operate the assistant and keep it from being abused</li>
+            <li>To understand which pages are doing their job</li>
+          </ul>
+        </section>
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">Sharing</H2>
+          <p>
+            I do not sell, trade, or rent personal information. Email delivery,
+            hosting, rate limiting, and the model that answers the assistant
+            are processed by the vendors required to run those features. They
+            receive only what the feature needs.
+          </p>
+        </section>
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">Security</H2>
+          <p>
+            No method of transmission or storage is perfectly secure. I use
+            ordinary commercial safeguards and still cannot guarantee absolute
+            security.
+          </p>
+        </section>
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">Changes</H2>
+          <p>
+            I may update this policy as the site changes. The date above is the
+            latest version. Continued use of the site after a change means you
+            have the new policy in front of you.
+          </p>
+        </section>
+        <section className="space-y-3">
+          <H2 className="text-foreground text-2xl sm:text-2xl">Contact</H2>
+          <p>
+            Questions about this policy go through the{" "}
+            <Link href="/contact" className="text-primary hover:underline">
+              contact form
+            </Link>
+            .
+          </p>
+        </section>
       </div>
-    </div>
+    </Container>
   );
 }
