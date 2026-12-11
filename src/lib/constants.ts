@@ -19,3 +19,12 @@ export const BUDGET_RANGES = [
 ] as const;
 
 export type ContactPurpose = (typeof CONTACT_PURPOSES)[number];
+
+export const CONTACT_LIMITS = {
+  nameMin: 2,
+  name: 100,
+  email: 254,
+  company: 120,
+  messageMin: 10,
+  message: 5000,
+} as const;

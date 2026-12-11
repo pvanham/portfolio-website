@@ -9,7 +9,11 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
 import ContactEmail from "@/components/email/ContactEmail";
-import { BUDGET_RANGES, CONTACT_PURPOSES } from "@/lib/constants";
+import {
+  BUDGET_RANGES,
+  CONTACT_LIMITS,
+  CONTACT_PURPOSES,
+} from "@/lib/constants";
 
 let _resend: Resend | null = null;
 
@@ -21,14 +25,35 @@ function getResend(): Resend {
 }
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Please enter your name."),
-  email: z.string().email("Please enter a valid email address."),
-  company: z.string().trim().max(120, "Company name is too long."),
+  name: z
+    .string()
+    .trim()
+    .min(CONTACT_LIMITS.nameMin, "Please enter your name.")
+    .max(CONTACT_LIMITS.name, "Name is too long."),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(CONTACT_LIMITS.email, "Email address is too long."),
+  company: z
+    .string()
+    .trim()
+    .max(CONTACT_LIMITS.company, "Company name is too long."),
   purpose: z.enum(CONTACT_PURPOSES, {
     errorMap: () => ({ message: "Please choose the closest fit." }),
   }),
   budget: z.enum(BUDGET_RANGES).or(z.literal("")).optional(),
-  message: z.string().min(10, "Please add a few more details about your project."),
+  message: z
+    .string()
+    .trim()
+    .min(
+      CONTACT_LIMITS.messageMin,
+      "Please add a few more details about your project.",
+    )
+    .max(
+      CONTACT_LIMITS.message,
+      "Please keep project details under 5,000 characters.",
+    ),
 });
 
 export type FormState = {
@@ -148,25 +173,7 @@ export async function sendContactEmail(
     return SUCCESS_STATE;
   }
 
-  // 4. Upstash sliding-window rate limit (per IP, 3 submissions / 10 min)
-  const hdrs = await headers();
-  const ip =
-    hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    hdrs.get("x-real-ip") ??
-    "unknown";
-  try {
-    const { success } = await getRatelimit().limit(ip);
-    if (!success) {
-      return {
-        message:
-          "You've sent too many messages recently. Please try again later.",
-      };
-    }
-  } catch (e) {
-    console.error("Contact rate limit error:", e);
-  }
-
-  // 5. Schema validation
+  // 4. Schema validation
   const result = contactSchema.safeParse(fields);
 
   if (!result.success) {
@@ -194,6 +201,25 @@ export async function sendContactEmail(
   }
 
   const { name, email, company, purpose, budget, message } = result.data;
+
+  // 5. Upstash sliding-window rate limit (per IP, 3 submissions / 10 min).
+  // Runs after validation so a visitor fixing a typo doesn't use up attempts.
+  const hdrs = await headers();
+  const ip =
+    hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    hdrs.get("x-real-ip") ??
+    "unknown";
+  try {
+    const { success } = await getRatelimit().limit(ip);
+    if (!success) {
+      return {
+        message:
+          "You've sent too many messages recently. Please try again later.",
+      };
+    }
+  } catch (e) {
+    console.error("Contact rate limit error:", e);
+  }
 
   // 6. Keyword-based spam filter
   if (isSpamContent(company, message)) {

@@ -2,13 +2,14 @@
 
 /** Sticky navigation with a project inquiry as the primary action. */
 
-import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AssistantMark } from "@/components/AssistantMark";
 import { CHAT_PANEL_ID, useChatUI } from "@/components/chat/ChatProvider";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { TapButton } from "@/components/ui/TapButton";
 import { cn } from "@/lib/utils";
 
 const iconControlClass =
@@ -26,25 +27,6 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const closeMenu = () => setIsMenuOpen(false);
-  const lastTapRef = useRef(0);
-
-  const runTap = (action: () => void) => {
-    const now = Date.now();
-    if (now - lastTapRef.current < 450) return;
-    lastTapRef.current = now;
-    action();
-  };
-
-  const tapHandlers = (action: () => void) => ({
-    onPointerUp: (event: PointerEvent<HTMLButtonElement>) => {
-      if (event.pointerType === "mouse") return;
-      runTap(action);
-    },
-    onClick: (event: MouseEvent<HTMLButtonElement>) => {
-      event.preventDefault();
-      runTap(action);
-    },
-  });
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -93,9 +75,8 @@ export default function Navbar() {
           >
             Contact
           </ButtonLink>
-          <button
-            type="button"
-            {...tapHandlers(toggleChat)}
+          <TapButton
+            onTap={toggleChat}
             onPointerEnter={prefetch}
             onFocus={prefetch}
             className={iconControlClass}
@@ -106,11 +87,10 @@ export default function Navbar() {
             aria-controls={CHAT_PANEL_ID}
           >
             <AssistantMark className="size-6" />
-          </button>
+          </TapButton>
 
-          <button
-            type="button"
-            {...tapHandlers(() => setIsMenuOpen((open) => !open))}
+          <TapButton
+            onTap={() => setIsMenuOpen((open) => !open)}
             className={cn(iconControlClass, "md:hidden")}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
@@ -121,7 +101,7 @@ export default function Navbar() {
             ) : (
               <Menu size={22} className="pointer-events-none" />
             )}
-          </button>
+          </TapButton>
         </div>
       </div>
 

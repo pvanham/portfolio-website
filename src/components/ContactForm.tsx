@@ -9,6 +9,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { sendContactEmail, type FormState } from "@/app/actions";
 import {
   BUDGET_RANGES,
+  CONTACT_LIMITS,
   CONTACT_PURPOSES,
   type ContactPurpose,
 } from "@/lib/constants";
@@ -140,6 +141,8 @@ export default function ContactForm({
             name="name"
             id="name"
             required
+            minLength={CONTACT_LIMITS.nameMin}
+            maxLength={CONTACT_LIMITS.name}
             autoComplete="name"
             placeholder="Your name"
             defaultValue={state.fields?.name}
@@ -159,6 +162,7 @@ export default function ContactForm({
             name="email"
             id="email"
             required
+            maxLength={CONTACT_LIMITS.email}
             autoComplete="email"
             placeholder="you@company.com"
             defaultValue={state.fields?.email}
@@ -178,6 +182,7 @@ export default function ContactForm({
           type="text"
           name="company"
           id="company"
+          maxLength={CONTACT_LIMITS.company}
           autoComplete="organization"
           placeholder="The business this is for"
           defaultValue={state.fields?.company}
@@ -246,6 +251,8 @@ export default function ContactForm({
           id="message"
           rows={5}
           required
+          minLength={CONTACT_LIMITS.messageMin}
+          maxLength={CONTACT_LIMITS.message}
           placeholder="What your business does, the problem you want solved, and what a good result looks like."
           defaultValue={state.fields?.message}
           aria-invalid={Boolean(errors?.message)}

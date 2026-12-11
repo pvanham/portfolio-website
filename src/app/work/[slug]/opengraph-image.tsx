@@ -1,13 +1,17 @@
 /** Per-project Open Graph image. */
 
 import { ImageResponse } from "next/og";
-import { getProjectBySlug } from "@/data/projects";
+import { getProjectBySlug, projects } from "@/data/projects";
 import { getWorkProfile } from "@/data/work";
 import { OgFrame, ogContentType, ogSize } from "@/lib/og-card";
 
 export const alt = "Case study preview";
 export const size = ogSize;
 export const contentType = ogContentType;
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
 
 export default async function Image({
   params,
