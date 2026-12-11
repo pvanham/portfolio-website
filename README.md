@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/pvanham/portfolio-website/actions/workflows/ci.yml/badge.svg)](https://github.com/pvanham/portfolio-website/actions/workflows/ci.yml)
 
-A modern, full-stack portfolio website with an AI-powered chatbot, contact form, and project showcase. Built to demonstrate professional work through an interactive, performant experience.
+Studio site for custom software, automations, AI tools, websites, and SEO. Visitors can read service pages and case studies, ask the on-site assistant, and send a project inquiry.
 
 ## Tech Stack
 
@@ -10,28 +10,31 @@ A modern, full-stack portfolio website with an AI-powered chatbot, contact form,
 - **Styling:** Tailwind CSS 4
 - **AI / RAG:** Vercel AI SDK, Upstash Vector (hybrid embeddings + BM25), OpenAI GPT-5.6 Luna
 - **Rate Limiting:** Upstash Redis
-- **Contact:** Resend + react-email for transactional emails
+- **Bot protection:** Vercel BotID
+- **Contact:** Resend, with `@react-email/render` turning the React email template into HTML
 - **Validation:** Zod
-- **Animation:** Motion (Framer Motion)
+- **Animation:** Motion, used in the chat panel
+- **Analytics:** Vercel Analytics
 
 ## Features
 
-- **Homepage** — Interactive canvas hero, typewriter roles, project highlights, skills overview
-- **Projects** — Dedicated `/projects/[slug]` pages with unique Open Graph previews
-- **AI Chatbot** — RAG-based assistant powered by OpenAI GPT-5.6 Luna that answers questions about the portfolio using Upstash Vector hybrid retrieval and an agentic tool-calling pattern via the Vercel AI SDK
-- **Contact Form** — Server action with Zod validation, Vercel BotID, honeypot, timing check, spam filtering, and Upstash rate limiting
-- **Skills** — Dedicated page with structured content
+- **Homepage** — Offer, featured case studies, service list, process, FAQ, a working assistant prompt, and the project inquiry form
+- **Services** — `/services` and statically generated `/services/[slug]` pages for automations, software, mobile apps, AI applications, websites, and SEO
+- **Work** — `/work` and statically generated `/work/[slug]` case studies, each with its own Open Graph image. `/projects` and `/projects/[slug]` permanently redirect to the work routes
+- **About, contact, and privacy** — `/about`, `/contact`, and `/privacy`
+- **AI chatbot** — RAG assistant powered by OpenAI GPT-5.6 Luna. It answers from the Upstash Vector knowledge base through an agentic `retrieve` tool on the Vercel AI SDK
+- **Contact form** — Server action with Zod validation, Vercel BotID, a honeypot, a timing check, keyword spam filtering, and an Upstash rate limit. `/skills` permanently redirects to `/services`
 
 ## Architecture
 
-This is a Next.js App Router application rather than a client-side React SPA because the site itself is the primary artifact recruiters evaluate.
+This is a Next.js App Router application. Pages are server-rendered so the marketing site, metadata, and case studies are the thing a visitor or search engine receives.
 
 - **Server-rendered metadata.** Titles, descriptions, canonical URLs, Open Graph tags, and per-route `opengraph-image` files are generated on the server so Slack, Teams, and LinkedIn unfurl a designed preview instead of a bare title.
-- **Static project pages.** Each project is a statically generated `/projects/[slug]` route (`generateStaticParams`) so project links are shareable, indexable, and get their own OG image.
-- **Server Actions for forms.** The contact form posts to a typed Server Action instead of a custom API route, keeping validation, BotID, rate limiting, and Resend delivery on the server.
-- **Selective client JavaScript.** Pages stay Server Components. Client boundaries are limited to interactive pieces (navbar, chat, contact form, canvas, entrance animations). The chatbot and hero canvas are loaded with `next/dynamic` so they stay out of the initial bundle.
+- **Static service and case-study pages.** Each service and case study is a statically generated route (`generateStaticParams`) so those links are shareable, indexable, and, for case studies, get their own OG image.
+- **Server Actions for forms.** The contact form posts to a typed Server Action instead of a custom API route. Validation, BotID, rate limiting, and Resend delivery stay on the server.
+- **Selective client JavaScript.** Pages stay Server Components. Client boundaries are the navbar, chat, and contact form. `ChatLoader` defers the chat session (AI SDK and markdown) until it is needed. Motion animates the chat panel.
 - **Tailwind CSS 4 tokens.** Color, radius, and font tokens live in `:root` and are mapped through `@theme inline` so components use semantic classes (`bg-background`, `text-primary`) instead of one-off hex values.
-- **Accessibility as a first-class constraint.** Semantic landmarks, a skip link, a single page `<h1>`, keyboard-accessible project cards, and a chat panel that is a focus-trapped modal on mobile but a non-modal docked panel on desktop, so the page stays usable while it is open.
+- **Accessibility as a first-class constraint.** Semantic landmarks, a skip link, a single page `<h1>`, and a chat panel that is a focus-trapped modal on mobile but a non-modal docked panel on desktop, so the page stays usable while it is open.
 
 ### RAG chatbot
 
@@ -51,18 +54,25 @@ flowchart LR
 
 The `retrieve` tool returns structured output (`{ context, sources }`) and uses `toModelOutput` to hand the model only the text, so the UI can render which sources an answer came from and link back to those pages without changing the prompt.
 
+### Contact email
+
+The inquiry template is `src/components/email/ContactEmail.tsx`. Resend renders it with `@react-email/render`, which must stay installed. Without that package, submit throws and the form shows "An unexpected error occurred."
+
+Until a sending domain is verified, mail goes out as `Studio Inquiry <onboarding@resend.dev>` to the Resend account address (`parkervanham@gmail.com`). Resend only delivers that test sender to the account email.
+
 ### Deployment
 
-The site deploys on [Vercel](https://vercel.com). Pushes to GitHub trigger a production or preview build. Environment variables are stored in the Vercel project; GitHub Actions runs `typecheck`, `lint`, and `build` on every push and pull request.
+The site deploys on [Vercel](https://vercel.com). Environment variables live in the Vercel project. GitHub Actions runs `typecheck`, `lint`, and `build` on pushes to `main` and `development`, and on every pull request. CI uses Node.js 24.
 
 ## Project Structure
 
 ```
 src/
 ├── app/              # Next.js App Router (pages, API routes, server actions)
-├── components/       # Reusable UI (ui/, email/)
-├── lib/              # Utilities, Upstash Vector client, constants
-├── data/content/     # Plain-text RAG knowledge base (*.txt)
+├── components/       # UI primitives (ui/), chat/, marketing/, and email/
+├── lib/              # Utilities, Upstash Vector client, site metadata, constants
+├── data/             # services.ts, projects.ts, work.ts, faqs.ts
+│   └── content/      # Plain-text RAG knowledge base (*.txt)
 ├── assets/           # Static images
 └── scripts/          # Data ingestion for Upstash Vector
 ```
@@ -71,7 +81,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20 or newer (CI uses 24)
 - npm
 
 ### 1. Clone and install
@@ -100,7 +110,7 @@ OPENAI_API_KEY=sk-...
 UPSTASH_VECTOR_REST_URL=https://...
 UPSTASH_VECTOR_REST_TOKEN=...
 
-# Upstash Redis (chat rate limiting)
+# Upstash Redis (chat and contact rate limiting)
 UPSTASH_REDIS_REST_URL=https://...
 UPSTASH_REDIS_REST_TOKEN=...
 
@@ -135,14 +145,14 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command             | Description                            |
-| ------------------- | -------------------------------------- |
-| `npm run dev`       | Start development server               |
-| `npm run build`     | Production build                       |
-| `npm run start`     | Start production server                |
-| `npm run lint`      | Run ESLint                             |
-| `npm run typecheck` | TypeScript check (`tsc --noEmit`)      |
-| `npm run ingest`    | Ingest RAG content into Upstash Vector |
+| Command             | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| `npm run dev`       | Start development server                         |
+| `npm run build`     | Production build                                 |
+| `npm run start`     | Start production server                          |
+| `npm run lint`      | Run ESLint                                       |
+| `npm run typecheck` | Generate Next.js types, then `tsc --noEmit`      |
+| `npm run ingest`    | Ingest RAG content into Upstash Vector           |
 
 ## Updating the Chatbot Knowledge Base
 
@@ -151,6 +161,7 @@ Edit or add `.txt` files in `src/data/content/`. Current sources:
 - `about_parker.txt`
 - `skills.txt`
 - `home.txt`
+- `services.txt`
 - `contact.txt`
 - `Resume.txt`
 - `project-best-cnc-router.txt`
@@ -169,14 +180,7 @@ After changing content, re-run the ingestion script.
 
 ## Lighthouse
 
-Scores are measured against a production build (`npm run build && npm run start`), not the dev server.
-
-| Category       | Mobile | Desktop |
-| -------------- | ------ | ------- |
-| Performance    | 83     | 95      |
-| Accessibility  | 100    | 100     |
-| Best Practices | 100    | 100     |
-| SEO            | 100    | 100     |
+Measure scores against a production build (`npm run build && npm run start`), not the dev server. Re-measure after a redesign before recording numbers here.
 
 ## License
 
